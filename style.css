@@ -1,0 +1,530 @@
+/* ==========================================================
+   CULTO DE AÇÃO DE GRAÇAS — LUANE KARINE
+   Projeto criado do zero
+   Paleta enviada:
+   #71331b
+   #9dad93
+   #ddcabb
+========================================================== */
+
+/* ---------- VARIÁVEIS ---------- */
+
+:root {
+  --marrom: #71331b;
+  --verde: #9dad93;
+  --areia: #ddcabb;
+
+  --marrom-claro: #9a5a3c;
+  --verde-escuro: #6f7f65;
+
+  --fundo: #f8f1ec;
+  --fundo-card: #fffaf6;
+
+  --texto: #35170d;
+  --texto-suave: #74412d;
+
+  --borda: rgba(113, 51, 27, 0.18);
+  --sombra: rgba(113, 51, 27, 0.12);
+}
+
+/* ---------- RESET ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- FUNDO DECORATIVO ---------- */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(circle at top center, rgba(221, 202, 187, 0.95), transparent 38%),
+    radial-gradient(circle at left 35%, rgba(157, 173, 147, 0.22), transparent 28%),
+    radial-gradient(circle at right 85%, rgba(113, 51, 27, 0.12), transparent 28%),
+    linear-gradient(180deg, #fffaf6 0%, var(--fundo) 48%, #efe2d7 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(113, 51, 27, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 51, 27, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 72%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- BASE ---------- */
+
+.page-shell {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: 38px 18px 34px;
+  position: relative;
+}
+
+.top-glow {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 230px;
+  height: 230px;
+  transform: translateX(-50%);
+  background: rgba(157, 173, 147, 0.22);
+  filter: blur(60px);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* ---------- HEADER ---------- */
+
+.site-header {
+  text-align: center;
+  padding: 14px 10px 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  padding: 7px 16px;
+  border: 1px solid rgba(113, 51, 27, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 250, 246, 0.72);
+  color: var(--marrom);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.title-image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.title-image {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(113, 51, 27, 0.16));
+}
+
+.header-description {
+  width: min(100%, 470px);
+  margin: 0 auto;
+  color: var(--texto-suave);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+/* ---------- DIVISOR SUAVE SEM ESTRELA ---------- */
+
+.soft-divider {
+  width: min(100%, 420px);
+  height: 1px;
+  margin: 12px auto 28px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(113, 51, 27, 0.28),
+    rgba(157, 173, 147, 0.45),
+    rgba(113, 51, 27, 0.28),
+    transparent
+  );
+}
+
+/* ---------- CONTAINER ---------- */
+
+.daily-container {
+  width: 100%;
+}
+
+/* ---------- CARD ---------- */
+
+.devotional-card {
+  position: relative;
+  padding: 28px 24px 26px;
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  background:
+    linear-gradient(145deg, rgba(255, 250, 246, 0.96), rgba(248, 241, 236, 0.92)),
+    var(--fundo-card);
+  box-shadow:
+    0 22px 50px rgba(113, 51, 27, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  animation: rise 0.6s ease both;
+}
+
+.devotional-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  right: 26px;
+  height: 4px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, var(--marrom), var(--verde), var(--areia));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- TOPO DO CARD ---------- */
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.day-pill {
+  min-width: 112px;
+  padding: 9px 13px;
+  border: 1px solid rgba(113, 51, 27, 0.2);
+  border-radius: 999px;
+  background: rgba(221, 202, 187, 0.32);
+  color: var(--marrom);
+  text-align: center;
+}
+
+.day-pill span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.day-pill small {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.64rem;
+  color: var(--texto-suave);
+}
+
+.month-info {
+  text-align: right;
+}
+
+.month-info span {
+  display: block;
+  color: var(--verde-escuro);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.month-info small {
+  display: block;
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.96rem;
+  line-height: 1.25;
+}
+
+/* ---------- FAIXA JORNADA ---------- */
+
+.journey-strip {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(113, 51, 27, 0.09), rgba(157, 173, 147, 0.18));
+  border: 1px solid rgba(157, 173, 147, 0.24);
+}
+
+.journey-strip p {
+  margin-bottom: 3px;
+  color: var(--verde-escuro);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.journey-strip strong {
+  color: var(--marrom);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* ---------- TÍTULOS ---------- */
+
+.devotional-heading {
+  margin-bottom: 24px;
+}
+
+.section-kicker {
+  margin-bottom: 6px;
+  color: var(--verde-escuro);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.devotional-heading h1 {
+  color: var(--marrom);
+  font-family: "Parisienne", cursive;
+  font-size: clamp(2.3rem, 8vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.section-title {
+  margin-bottom: 10px;
+  color: var(--verde-escuro);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+
+/* ---------- VERSÍCULO ---------- */
+
+.verse-section {
+  margin-bottom: 24px;
+}
+
+.verse-box {
+  position: relative;
+  padding: 18px 18px 16px 20px;
+  border-left: 4px solid var(--marrom);
+  border-radius: 0 18px 18px 0;
+  background: rgba(221, 202, 187, 0.32);
+}
+
+.verse-box p {
+  color: var(--texto);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.verse-box span {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--marrom);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+/* ---------- MEDITAÇÃO ---------- */
+
+.meditation-section {
+  margin-bottom: 24px;
+}
+
+#meditation-text {
+  color: var(--texto-suave);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.08rem;
+  line-height: 1.82;
+}
+
+/* ---------- GRATIDÃO ---------- */
+
+.gratitude-box {
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px solid rgba(157, 173, 147, 0.35);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(157, 173, 147, 0.18), rgba(255, 250, 246, 0.72));
+}
+
+.gratitude-label {
+  margin-bottom: 8px;
+  color: var(--verde-escuro);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#gratitude-text {
+  color: var(--texto-suave);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.04rem;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+/* ---------- ORAÇÃO ---------- */
+
+.prayer-box {
+  padding: 18px;
+  border: 1px solid rgba(113, 51, 27, 0.17);
+  border-radius: 20px;
+  background: rgba(113, 51, 27, 0.045);
+}
+
+.prayer-label {
+  margin-bottom: 8px;
+  color: var(--marrom);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#prayer-text {
+  color: var(--texto-suave);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.04rem;
+  font-style: italic;
+  line-height: 1.68;
+}
+
+/* ---------- LEMBRANÇA DENTRO DO CARD ---------- */
+
+.memory-box {
+  margin-top: 20px;
+  padding: 22px 18px;
+  border: 1px solid rgba(113, 51, 27, 0.16);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 246, 0.82), rgba(221, 202, 187, 0.22));
+  text-align: center;
+}
+
+.memory-small {
+  margin-bottom: 8px;
+  color: var(--verde-escuro);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.memory-box h2 {
+  color: var(--marrom);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.memory-name {
+  margin-top: 6px;
+  color: var(--marrom);
+  font-family: "Parisienne", cursive;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---------- FOOTER ---------- */
+
+.site-footer {
+  text-align: center;
+  padding: 24px 12px 6px;
+}
+
+.footer-date {
+  color: var(--verde-escuro);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+}
+
+/* ---------- RESPONSIVO ---------- */
+
+@media (max-width: 540px) {
+  .page-shell {
+    padding-inline: 14px;
+  }
+
+  .site-header {
+    padding-top: 8px;
+  }
+
+  .title-image {
+    width: min(100%, 310px);
+  }
+
+  .header-description {
+    font-size: 1rem;
+  }
+
+  .devotional-card {
+    padding: 25px 18px 24px;
+    border-radius: 24px;
+  }
+
+  .card-top {
+    align-items: flex-start;
+  }
+
+  .day-pill {
+    min-width: 100px;
+  }
+
+  .month-info small {
+    max-width: 170px;
+  }
+
+  .memory-box h2 {
+    font-size: 1.35rem;
+  }
+
+  .memory-name {
+    font-size: 1.85rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .card-top {
+    flex-direction: column;
+  }
+
+  .month-info {
+    text-align: left;
+  }
+
+  .month-info small {
+    max-width: 100%;
+  }
+}
