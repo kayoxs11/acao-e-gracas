@@ -6059,11 +6059,20 @@ function renderizarAplicacao() {
 
       </main>
 
-      <footer class="site-footer">
-        <p class="footer-date">
-          ${formatarData(dataDevocional)}
-        </p>
-      </footer>
+<footer class="site-footer">
+  <p class="footer-date">
+    ${formatarData(dataDevocional)}
+  </p>
+
+  <div class="footer-line"></div>
+
+  <p class="footer-credit">
+    Feito por 
+    <a href="https://vyerak.lovable.app/" target="_blank" rel="noopener noreferrer">
+      Vyerak
+    </a>
+  </p>
+</footer>
 
     </div>
   `;
