@@ -12,7 +12,7 @@ const CONFIG = {
   totalDias: 365,
   dataInicio: new Date(2027, 0, 1),
   dataFim: new Date(2027, 11, 31),
-  imagemTitulo: "assets/titulo-principal.png"
+  imagemTitulo: "titulo-supra.png"
 };
 
 const UM_DIA_EM_MS = 1000 * 60 * 60 * 24;
